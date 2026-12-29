@@ -164,6 +164,25 @@ PluginSettings {
         visible:      (pluginData.colorChoice ?? "primary") === "custom"
     }
 
+    ToggleSetting {
+        id:           paddingEnabledSetting
+        settingKey:   "paddingEnabled"
+        label:        I18n.tr("Enable Padding")
+        description:  I18n.tr("Add empty space around the visualizer")
+        defaultValue: false
+    }
+
+    SliderSetting {
+        visible:      paddingEnabledSetting.value
+        settingKey:   "padding"
+        label:        I18n.tr("Padding")
+        description:  I18n.tr("Empty space from where the visualizer starts")
+        defaultValue: 1
+        minimum:      1
+        maximum:      10
+        unit:         "px"
+    }
+
     SliderSetting {
         settingKey:   "silenceTimeout"
         label:        I18n.tr("Fade Out Delay")

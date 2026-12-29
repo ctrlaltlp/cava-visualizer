@@ -29,6 +29,12 @@ DesktopPluginComponent {
     readonly property int    effectiveLowCutoffFreq: Math.max(1, Math.min(lowerCutoffFreq, higherCutoffFreq - 1))
     readonly property int    effectiveHighCutoffFreq: Math.min(20000, Math.max(higherCutoffFreq, effectiveLowCutoffFreq + 1))
     readonly property string orientation:   pluginData.orientation    ?? "bottom"
+    readonly property bool   paddingEnabled: pluginData.paddingEnabled ?? false
+    readonly property int    padding: {
+        const n = Number(pluginData.padding ?? 1)
+        return Number.isFinite(n) ? Math.max(1, Math.min(10, Math.round(n))) : 1
+    }
+    readonly property int    effectivePadding: paddingEnabled ? padding : 0
     readonly property real   bgOpacity:     (pluginData.bgOpacity     ?? 0) / 100
 
     // "opacity" is the new unified key; fall back to old "barOpacity" for existing configs.
@@ -194,7 +200,7 @@ DesktopPluginComponent {
     Item {
         id: vis
         anchors.fill:    parent
-        anchors.margins: 0
+        anchors.margins: root.effectivePadding
         clip:            true
 
         readonly property real effectiveBarW: root.barWidth > 0
@@ -295,6 +301,9 @@ DesktopPluginComponent {
                     if (curveCanvas.visible) curveCanvas.requestPaint()
                 }
                 function onFgOpacityChanged() {
+                    if (curveCanvas.visible) curveCanvas.requestPaint()
+                }
+                function onEffectivePaddingChanged() {
                     if (curveCanvas.visible) curveCanvas.requestPaint()
                 }
             }
