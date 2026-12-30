@@ -17,6 +17,7 @@ DesktopPluginComponent {
     readonly property int    barWidth:      pluginData.barWidth       ?? 0       // 0 = auto
     readonly property int    curveLineWidth: pluginData.curveLineWidth ?? 2
     readonly property int    sensitivity:   pluginData.sensitivity    ?? 100
+    readonly property bool   autoSensitivity: (pluginData.autoSensitivity ?? "auto") === "auto"
     readonly property string channels:      pluginData.channels       ?? "mono"  // "mono" | "stereo"
     readonly property int    lowerCutoffFreq: {
         const n = Number(pluginData.lowerCutoffFreq ?? 50)
@@ -121,6 +122,7 @@ DesktopPluginComponent {
             "bars = "        + root.effectiveBars + "\n" +
             "framerate = 60\n" +
             "sensitivity = " + root.sensitivity   + "\n" +
+            "autosens = "    + (root.autoSensitivity ? "1" : "0") + "\n" +
             "# previous defaults: lower_cutoff_freq = 50, higher_cutoff_freq = 10000\n" +
             "lower_cutoff_freq = " + root.effectiveLowCutoffFreq + "\n" +
             "higher_cutoff_freq = " + root.effectiveHighCutoffFreq + "\n" +
@@ -178,6 +180,7 @@ DesktopPluginComponent {
     Component.onCompleted:      rebuildConfig()
     onEffectiveBarsChanged:     rebuildConfig()
     onSensitivityChanged:       rebuildConfig()
+    onAutoSensitivityChanged:   rebuildConfig()
     onChannelsChanged:          rebuildConfig()
     onLowerCutoffFreqChanged:   rebuildConfig()
     onHigherCutoffFreqChanged:  rebuildConfig()

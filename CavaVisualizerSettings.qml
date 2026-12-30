@@ -103,7 +103,20 @@ PluginSettings {
     // Audio
     // ---------------------------------------------------------------
 
+    SelectionSetting {
+        id: sensitivityModeSetting
+        settingKey:   "autoSensitivity"
+        label:        I18n.tr("Sensitivity Mode")
+        description:  I18n.tr("Automatic continuously adjusts gain to use the full bar height without clipping. Manual uses the fixed Sensitivity slider below.")
+        defaultValue: "auto"
+        options: [
+            { label: I18n.tr("Automatic"), value: "auto"   },
+            { label: I18n.tr("Manual"),    value: "manual" }
+        ]
+    }
+
     SliderSetting {
+        visible:      sensitivityModeSetting.value === "manual"
         settingKey:   "sensitivity"
         label:        I18n.tr("Sensitivity")
         defaultValue: 100
